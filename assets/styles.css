@@ -1,0 +1,1093 @@
+:root {
+  --bg: #060504;
+  --bg-soft: #11100e;
+  --surface: rgba(9, 8, 7, 0.76);
+  --text: #fff4df;
+  --text-dim: rgba(255, 244, 223, 0.72);
+  --text-mute: rgba(255, 244, 223, 0.54);
+  --line: rgba(255, 244, 223, 0.18);
+  --line-strong: rgba(255, 244, 223, 0.34);
+  --layer-green: #769746;
+  --layer-keema: #a54222;
+  --layer-season: #f0b82f;
+  --accent: #f06b35;
+  --accent-hover: #ff8752;
+  --state-warn: #b54b35;
+  --focus-ring: #ffe8a3;
+  --marble-green: oklch(52% 0.083 126);
+  --marble-red: oklch(44% 0.108 39);
+  --marble-gold: oklch(72% 0.126 78);
+  --marble-cream: oklch(91% 0.041 83);
+  --scroll-shift: 0px;
+  --page-x: clamp(20px, 4vw, 64px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(118,151,70,.13), transparent 34vw),
+    radial-gradient(ellipse at 82% 58%, rgba(165,66,34,.16), transparent 36vw),
+    linear-gradient(180deg, #060504 0%, #0f0a07 42%, #070604 100%);
+  overflow-wrap: anywhere;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.48'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+::selection {
+  color: var(--bg);
+  background: var(--focus-ring);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 5px;
+}
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: start;
+  padding: 18px clamp(18px, 4vw, 58px);
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(6, 5, 4, .88), rgba(6, 5, 4, 0));
+}
+
+.nav__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.nav__mark {
+  width: 32px;
+  height: 38px;
+  display: block;
+  padding: 2px;
+  object-fit: contain;
+  background: var(--text);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255,244,223,.42);
+}
+
+.nav__links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+}
+
+.nav__links a:hover {
+  color: var(--accent-hover);
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(6,5,4,.9) 0%, rgba(6,5,4,.66) 30%, rgba(6,5,4,.08) 68%, rgba(6,5,4,.16) 100%),
+    linear-gradient(0deg, rgba(6,5,4,.72) 0%, transparent 46%, rgba(6,5,4,.2) 100%),
+    url("madara-og-art.webp") 70% 50% / cover no-repeat;
+  filter: brightness(1.08) saturate(1.12) contrast(1.06);
+  transform: translate3d(0, calc(var(--scroll-shift) * .1), 0) scale(1.025);
+  animation: heroZoom 1800ms cubic-bezier(.2, .72, .18, 1) both;
+}
+
+.hero::after {
+  content: none;
+}
+
+.hero__art {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  filter: brightness(1.08) saturate(1.12) contrast(1.06);
+  transform: translate3d(0, calc(var(--scroll-shift) * .1), 0) scale(1.025);
+  animation: heroZoom 1800ms cubic-bezier(.2, .72, .18, 1) both;
+}
+
+.hero__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6,5,4,.9) 0%, rgba(6,5,4,.66) 30%, rgba(6,5,4,.08) 68%, rgba(6,5,4,.16) 100%),
+    linear-gradient(0deg, rgba(6,5,4,.72) 0%, transparent 46%, rgba(6,5,4,.2) 100%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  min-height: 100svh;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(310px, .76fr) minmax(240px, .5fr);
+  gap: clamp(32px, 7vw, 112px);
+  align-items: center;
+  padding: 116px var(--page-x) clamp(54px, 6vw, 92px);
+  position: relative;
+  z-index: 5;
+}
+
+.hero__copy {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  max-width: 720px;
+  padding: clamp(18px, 2.8vw, 32px) clamp(12px, 2vw, 24px);
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.hero__copy::before {
+  content: none;
+}
+
+.hero__copy::after {
+  content: none;
+}
+
+.hero__copy > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__name {
+  margin-bottom: 14px;
+  color: rgba(255,244,223,.86);
+  font-size: clamp(15px, 1.6vw, 23px);
+  line-height: 1.35;
+  letter-spacing: .1em;
+  font-weight: 900;
+  text-shadow: 0 3px 22px rgba(0,0,0,.82);
+}
+
+.hero__statement {
+  margin-bottom: 22px;
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(44px, 5vw, 82px);
+  line-height: .98;
+  font-weight: 900;
+  text-shadow: 0 5px 30px rgba(0,0,0,.88), 0 1px 0 rgba(6,5,4,.6);
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__mark {
+  display: inline-block;
+  color: var(--accent-hover);
+  transform: rotate(-5deg) translateY(.03em);
+  text-shadow: -.035em .025em 0 var(--state-warn);
+}
+
+.hero__lead {
+  max-width: 520px;
+  color: rgba(255,244,223,.78);
+  font-size: clamp(15px, 1.16vw, 17px);
+  line-height: 1.9;
+  text-shadow: 0 2px 18px rgba(0,0,0,.88);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  margin-top: 28px;
+}
+
+.btn {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 4px 0 18px;
+  border: 0;
+  border-bottom: 1px solid rgba(240,107,53,.75);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 18px rgba(0,0,0,.86);
+  transition: transform 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 8px;
+  height: 24px;
+  background: var(--accent);
+}
+
+  .btn:hover {
+  transform: translateY(-2px);
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--instagram {
+  border-bottom-color: rgba(240,107,53,.9);
+}
+
+.btn--ghost {
+  color: var(--text);
+  border-bottom-color: rgba(255,244,223,.38);
+}
+
+.btn--ghost::before {
+  background: rgba(255,244,223,.42);
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .22;
+  background:
+    linear-gradient(90deg, rgba(6,5,4,.78), rgba(6,5,4,.36) 48%, rgba(6,5,4,.76)),
+    url("madara-fluid-texture.webp") 50% 50% / cover no-repeat;
+  mix-blend-mode: screen;
+}
+
+.section__inner,
+.visit__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.menu {
+  padding: clamp(76px, 10vw, 138px) var(--page-x);
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(118,151,70,.24), transparent 33vw),
+    radial-gradient(ellipse at 82% 20%, rgba(165,66,34,.22), transparent 34vw),
+    radial-gradient(ellipse at 62% 88%, rgba(240,184,47,.12), transparent 42vw),
+    linear-gradient(180deg, #0d0b09 0%, #170f09 54%, #0b0806 100%);
+}
+
+.menu::before {
+  opacity: .34;
+  background:
+    linear-gradient(180deg, rgba(6,5,4,.48), rgba(6,5,4,.84)),
+    linear-gradient(90deg, rgba(6,5,4,.86), transparent 42%, rgba(6,5,4,.78)),
+    url("madara-fluid-texture.webp") 52% 38% / cover no-repeat;
+  mix-blend-mode: normal;
+}
+
+.section__inner {
+  max-width: 1460px;
+  margin: 0 auto;
+}
+
+.section__head {
+  display: grid;
+  grid-template-columns: minmax(280px, .72fr) minmax(320px, .88fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(42px, 7vw, 84px);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  width: 42px;
+  height: 2px;
+  background: currentColor;
+}
+
+.section-title {
+  max-width: min(100%, 13ch);
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(44px, 7vw, 106px);
+  line-height: 1;
+  font-weight: 900;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.section-title__line {
+  display: block;
+}
+
+.section-text {
+  max-width: 62ch;
+  color: rgba(255,244,223,.72);
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 2;
+}
+
+.gallery {
+  display: block;
+}
+
+.gallery__stage {
+  display: none;
+}
+
+.gallery__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 42%, rgba(6,5,4,.82)),
+    linear-gradient(90deg, rgba(6,5,4,.18), transparent 54%);
+}
+
+.gallery__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.12) contrast(1.04);
+  opacity: 1;
+  transform: scale(1.02);
+  transition: opacity 260ms ease, transform 360ms ease;
+}
+
+.gallery__stage.is-changing img {
+  opacity: .12;
+  transform: scale(1.08);
+}
+
+.gallery__caption {
+  position: absolute;
+  left: clamp(28px, 4vw, 52px);
+  right: clamp(28px, 4vw, 52px);
+  bottom: clamp(46px, 5vw, 72px);
+  z-index: 3;
+  display: grid;
+  gap: 9px;
+  max-width: 560px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255,244,223,.24);
+  background:
+    linear-gradient(90deg, rgba(240,107,53,.18), rgba(6,5,4,.74) 36%),
+    rgba(6,5,4,.72);
+}
+
+.gallery__caption b {
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.gallery__caption span {
+  color: rgba(255,244,223,.72);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.gallery-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(100%, 920px), 86%);
+  gap: clamp(14px, 2.4vw, 28px);
+  margin-inline: calc(var(--page-x) * -1);
+  padding: 0 var(--page-x) 18px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: clamp(20px, 4vw, 64px);
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgba(255,244,223,.32) transparent;
+  scrollbar-width: thin;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+.gallery-list.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.gallery-list:empty::before {
+  content: "現在、表示できるメニューがありません。";
+  padding: 24px;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  background: rgba(255,244,223,.04);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, .5fr) minmax(360px, .5fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: stretch;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: rgba(255,244,223,.044);
+  color: var(--text);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  text-align: left;
+  transition: border-color 190ms ease, background 190ms ease;
+}
+
+.gallery-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .28;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(118,151,70,.28), transparent 18%),
+    radial-gradient(circle at 66% 74%, rgba(165,66,34,.25), transparent 22%),
+    linear-gradient(125deg, rgba(255,244,223,.08), transparent 34%, rgba(240,184,47,.08) 66%, transparent);
+  mix-blend-mode: screen;
+}
+
+.gallery-item:nth-child(2)::before {
+  background:
+    radial-gradient(circle at 24% 80%, rgba(165,66,34,.34), transparent 23%),
+    radial-gradient(circle at 74% 22%, rgba(240,107,53,.2), transparent 20%),
+    linear-gradient(125deg, rgba(255,244,223,.07), transparent 46%, rgba(165,66,34,.12));
+}
+
+.gallery-item:nth-child(3)::before {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(240,184,47,.22), transparent 20%),
+    radial-gradient(circle at 72% 72%, rgba(118,151,70,.22), transparent 24%),
+    linear-gradient(125deg, rgba(255,244,223,.08), transparent 40%, rgba(240,107,53,.12));
+}
+
+.gallery-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-item[data-state="sold-out"] {
+  color: var(--text-mute);
+  border-color: var(--state-warn);
+  background:
+    linear-gradient(165deg, transparent 0 48%, var(--state-warn) 49% 51%, transparent 52%),
+    rgba(255,244,223,.026);
+}
+
+.gallery-item__media {
+  aspect-ratio: 1.06 / 1;
+  align-self: stretch;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-soft);
+  background-image: var(--media);
+  background-size: cover;
+  background-position: center;
+}
+
+.gallery-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.1) contrast(1.04);
+}
+
+.gallery-item__body {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: clamp(330px, 32vw, 430px);
+  padding: clamp(26px, 3.5vw, 44px) clamp(24px, 3vw, 40px) clamp(26px, 3.5vw, 44px) 0;
+}
+
+.gallery-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  color: rgba(255,244,223,.72);
+  background: rgba(6,5,4,.32);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.gallery-item h3 {
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(28px, 2.4vw, 40px);
+  line-height: 1.08;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.gallery-item__title-line {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.gallery-item p {
+  max-width: 54ch;
+  color: rgba(255,244,223,.68);
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.9;
+}
+
+.notice {
+  margin-top: 24px;
+  color: var(--text-mute);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.notice a {
+  color: var(--accent-hover);
+  border-bottom: 1px solid currentColor;
+}
+
+.concept {
+  padding: clamp(76px, 10vw, 138px) clamp(20px, 4vw, 64px);
+  background:
+    linear-gradient(90deg, rgba(6,5,4,.95) 0%, rgba(6,5,4,.72) 46%, rgba(6,5,4,.48) 100%),
+    radial-gradient(ellipse at 78% 32%, rgba(118,151,70,.2), transparent 28vw),
+    radial-gradient(ellipse at 46% 88%, rgba(165,66,34,.16), transparent 34vw),
+    #0a0806;
+}
+
+.concept::before {
+  opacity: .3;
+  background:
+    linear-gradient(90deg, rgba(6,5,4,.92), rgba(6,5,4,.68) 44%, rgba(6,5,4,.44)),
+    url("madara-layer-triptych.webp") 72% 50% / auto 115% no-repeat;
+  mix-blend-mode: normal;
+}
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, .76fr) minmax(320px, 1fr);
+  gap: clamp(34px, 8vw, 120px);
+  align-items: start;
+}
+
+.concept-copy {
+  position: sticky;
+  top: 96px;
+}
+
+.caption-wall {
+  display: grid;
+  gap: clamp(18px, 3vw, 34px);
+}
+
+.caption {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 0 0 clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+
+.caption::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(118,151,70,.68), transparent);
+  transform-origin: left;
+}
+
+.caption h3 {
+  margin-bottom: 12px;
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.05;
+}
+
+.caption p {
+  color: rgba(255,244,223,.7);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.visit {
+  padding: clamp(70px, 9vw, 118px) clamp(20px, 4vw, 64px) 36px;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(240,184,47,.16), transparent 30vw),
+    radial-gradient(ellipse at 84% 22%, rgba(118,151,70,.2), transparent 34vw),
+    radial-gradient(ellipse at 66% 84%, rgba(165,66,34,.18), transparent 36vw),
+    linear-gradient(180deg, #130f0c 0%, #0a0705 100%);
+}
+
+.visit::before {
+  opacity: .24;
+  background:
+    linear-gradient(180deg, rgba(19,15,12,.66), rgba(6,5,4,.88)),
+    url("madara-curry-03.jpg") 78% 54% / min(760px, 78vw) auto no-repeat,
+    url("madara-fluid-texture.webp") 50% 50% / cover no-repeat;
+  mix-blend-mode: normal;
+}
+
+.visit__inner {
+  max-width: 1460px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(300px, .8fr) minmax(320px, .72fr);
+  gap: clamp(32px, 7vw, 96px);
+  align-items: end;
+}
+
+.shop-list {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 14px 24px;
+  margin-top: 32px;
+  color: rgba(255,244,223,.76);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.shop-list dt {
+  color: rgba(255,244,223,.5);
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.shop-map {
+  display: grid;
+  gap: 12px;
+}
+
+.shop-map__address {
+  margin: 0;
+  color: var(--text);
+}
+
+.shop-map iframe {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  filter: saturate(.78) contrast(1.08);
+}
+
+.visit-panel {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--line-strong);
+  background: rgba(255,244,223,.055);
+}
+
+.visit-panel h2 {
+  color: var(--text);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(38px, 5.6vw, 78px);
+  line-height: .95;
+}
+
+.visit-panel p {
+  color: rgba(255,244,223,.68);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.visit-panel .actions {
+  margin-top: 0;
+}
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 720ms ease, transform 720ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes heroZoom {
+  from {
+    opacity: .82;
+    transform: translate3d(0, 0, 0) scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.025);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero__art img {
+    object-position: 70% 38%;
+    filter: brightness(1.16) saturate(1.14) contrast(1.04);
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(6,5,4,.04) 0%, rgba(6,5,4,.08) 30%, rgba(6,5,4,.55) 66%, rgba(6,5,4,.74) 100%),
+      linear-gradient(90deg, rgba(6,5,4,.34), rgba(6,5,4,.06) 54%, rgba(6,5,4,.18)),
+      url("madara-og-art.webp") 70% 50% / auto 112% no-repeat;
+  }
+
+  .hero__art::after {
+    background:
+      linear-gradient(180deg, rgba(6,5,4,.04) 0%, rgba(6,5,4,.08) 30%, rgba(6,5,4,.55) 66%, rgba(6,5,4,.74) 100%),
+      linear-gradient(90deg, rgba(6,5,4,.34), rgba(6,5,4,.06) 54%, rgba(6,5,4,.18));
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    min-height: calc(100svh - 1px);
+    align-items: stretch;
+    align-content: end;
+    gap: 18px;
+    padding-top: clamp(92px, 14svh, 128px);
+  }
+
+  .section__head,
+  .concept-grid,
+  .visit__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__stage,
+  .concept-copy {
+    position: relative;
+    top: auto;
+  }
+}
+
+  @media (max-width: 680px) {
+  .nav {
+    position: fixed;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 16px;
+    background:
+      linear-gradient(180deg, rgba(6,5,4,.82), rgba(6,5,4,.44) 72%, rgba(6,5,4,0));
+  }
+
+  .nav__links {
+    justify-content: center;
+    gap: 12px 16px;
+    width: 100%;
+  }
+
+  .nav a,
+  .nav span {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    background:
+      linear-gradient(180deg, transparent 0 68%, rgba(6,5,4,.36) 82%, rgba(6,5,4,.68) 100%),
+      url("madara-fluid-texture.webp") 50% 100% / auto 42% no-repeat,
+      var(--bg);
+  }
+
+  .hero__inner,
+  .menu,
+  .concept,
+  .visit {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-top: clamp(112px, 18svh, 148px);
+    padding-bottom: 18px;
+  }
+
+  .hero__copy {
+    width: 100%;
+    padding: 18px;
+    transform: translateY(-24px);
+  }
+
+  .hero__statement {
+    font-size: clamp(32px, 9.4vw, 46px);
+    line-height: 1;
+  }
+
+  .section-title {
+    font-size: clamp(38px, 10.8vw, 48px);
+    line-height: 1.04;
+  }
+
+  .hero__line {
+    white-space: nowrap;
+  }
+
+  .hero__lead {
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  .actions {
+    display: flex;
+    gap: 16px 22px;
+  }
+
+  .btn {
+    width: auto;
+    min-height: 48px;
+  }
+
+  .gallery__stage {
+    min-height: 360px;
+  }
+
+  .gallery__caption {
+    left: 22px;
+    right: 22px;
+    bottom: 34px;
+    max-width: none;
+    padding: 14px 16px;
+  }
+
+  .gallery-item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .gallery-item__media {
+    aspect-ratio: 1 / .84;
+    min-height: 0;
+  }
+
+  .gallery-item__body {
+    min-height: 0;
+    padding: 22px 20px 24px;
+  }
+
+  .gallery-list {
+    grid-auto-columns: 86%;
+    padding-bottom: 14px;
+  }
+
+  .gallery-item h3 {
+    font-size: clamp(28px, 9vw, 40px);
+    line-height: 1.06;
+  }
+
+  .caption {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .shop-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav__links {
+    gap: 10px 13px;
+  }
+
+  .hero__inner,
+  .menu,
+  .concept,
+  .visit {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero__copy {
+    padding: 16px;
+  }
+
+  .hero__statement {
+    font-size: clamp(29px, 9vw, 34px);
+  }
+
+  .hero__lead {
+    font-size: 12px;
+    line-height: 1.66;
+  }
+
+  .gallery-list {
+    grid-auto-columns: 88%;
+    margin-inline: -14px;
+    padding-inline: 14px;
+    scroll-padding-inline: 14px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  :root {
+    --scroll-shift: 0px !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
