@@ -166,7 +166,14 @@ dd {
 }
 
 .hero::after {
-  content: none;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: clamp(150px, 22vw, 320px);
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(6,5,4,.86) 68%, #060504 100%);
 }
 
 .hero__art {
@@ -370,6 +377,7 @@ dd {
 .menu {
   padding: clamp(76px, 10vw, 138px) var(--page-x);
   background:
+    linear-gradient(180deg, #060504 0%, #060504 16%, rgba(6,5,4,.82) 28%, transparent 46%),
     radial-gradient(ellipse at 14% 18%, rgba(118,151,70,.24), transparent 33vw),
     radial-gradient(ellipse at 82% 20%, rgba(165,66,34,.22), transparent 34vw),
     radial-gradient(ellipse at 62% 88%, rgba(240,184,47,.12), transparent 42vw),
@@ -379,10 +387,27 @@ dd {
 .menu::before {
   opacity: .34;
   background:
+    linear-gradient(180deg, #0d0b09 0%, rgba(13,11,9,.78) 10%, transparent 28%),
     linear-gradient(180deg, rgba(6,5,4,.48), rgba(6,5,4,.84)),
     linear-gradient(90deg, rgba(6,5,4,.86), transparent 42%, rgba(6,5,4,.78)),
     url("madara-fluid-texture.webp") 52% 38% / cover no-repeat;
   mix-blend-mode: normal;
+}
+
+.menu::after,
+.concept::after,
+.visit::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.menu::after {
+  bottom: 0;
+  height: clamp(140px, 18vw, 260px);
+  background: linear-gradient(180deg, transparent 0%, rgba(10,8,6,.9) 76%, #0a0806 100%);
 }
 
 .section__inner {
@@ -707,6 +732,13 @@ dd {
   mix-blend-mode: normal;
 }
 
+.concept::after {
+  inset-block: 0;
+  background:
+    linear-gradient(180deg, #0a0806 0%, rgba(10,8,6,.82) 18%, transparent 38%) top / 100% 42% no-repeat,
+    linear-gradient(180deg, transparent 0%, rgba(12,8,6,.72) 62%, #130f0c 100%) bottom / 100% 38% no-repeat;
+}
+
 .concept-grid {
   display: grid;
   grid-template-columns: minmax(280px, .76fr) minmax(320px, 1fr);
@@ -771,9 +803,14 @@ dd {
   opacity: .24;
   background:
     linear-gradient(180deg, rgba(19,15,12,.66), rgba(6,5,4,.88)),
-    url("madara-curry-03.jpg") 78% 54% / min(760px, 78vw) auto no-repeat,
     url("madara-fluid-texture.webp") 50% 50% / cover no-repeat;
   mix-blend-mode: normal;
+}
+
+.visit::after {
+  top: 0;
+  height: clamp(120px, 16vw, 220px);
+  background: linear-gradient(180deg, #130f0c 0%, rgba(19,15,12,.76) 34%, transparent 100%);
 }
 
 .visit__inner {
@@ -788,7 +825,7 @@ dd {
 .shop-list {
   display: grid;
   grid-template-columns: 128px 1fr;
-  gap: 14px 24px;
+  gap: 22px 24px;
   margin-top: 32px;
   color: rgba(255,244,223,.76);
   font-size: 14px;
@@ -799,6 +836,37 @@ dd {
   color: rgba(255,244,223,.5);
   font-weight: 900;
   letter-spacing: .08em;
+}
+
+.shop-list dd {
+  margin: 0;
+}
+
+.shop-list dd:has(.shop-map) {
+  margin-bottom: 8px;
+}
+
+.hours-list {
+  display: grid;
+  gap: 14px;
+  max-width: 360px;
+  margin: 0;
+}
+
+.hours-list div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.hours-list dt {
+  color: var(--text);
+  letter-spacing: 0;
+}
+
+.hours-list dd {
+  color: rgba(255,244,223,.86);
 }
 
 .shop-map {
@@ -844,6 +912,74 @@ dd {
 
 .visit-panel .actions {
   margin-top: 0;
+}
+
+.site-footer {
+  padding: 28px clamp(20px, 4vw, 64px) 34px;
+  border-top: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(10,7,5,.98), rgba(6,5,4,1)),
+    var(--bg);
+  color: rgba(255,244,223,.66);
+}
+
+.site-footer__inner {
+  max-width: 1460px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: 18px 34px;
+  align-items: center;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  width: fit-content;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+.site-footer__brand img {
+  width: 32px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255,244,223,.34);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 20px;
+  color: rgba(255,244,223,.72);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.site-footer__links a {
+  border-bottom: 1px solid transparent;
+}
+
+.site-footer__links a:hover {
+  color: var(--accent-hover);
+  border-color: currentColor;
+}
+
+.site-footer__meta,
+.site-footer__copy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.site-footer__copy {
+  justify-self: end;
 }
 
 .reveal {
@@ -1052,7 +1188,42 @@ dd {
 
   .shop-list {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 8px;
+  }
+
+  .shop-list dd {
+    margin-bottom: 18px;
+  }
+
+  .shop-list dd:last-child {
+    margin-bottom: 0;
+  }
+
+  .hours-list {
+    margin-top: 4px;
+  }
+
+  .hours-list div {
+    grid-template-columns: 82px 1fr;
+    gap: 14px;
+  }
+
+  .site-footer {
+    padding: 26px 18px 30px;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .site-footer__links {
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+
+  .site-footer__copy {
+    justify-self: start;
   }
 }
 

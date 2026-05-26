@@ -44,6 +44,20 @@
         "streetAddress": "西三国3-1-31",
         "addressCountry": "JP"
       },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "11:30",
+        "closes": "19:00"
+      },
       "sameAs": [
         "https://www.instagram.com/madara.spice.curry_osaka/"
       ],
@@ -252,9 +266,20 @@
               </div>
             </dd>
             <dt>最寄り</dt>
-            <dd>阪急 三国駅 周辺</dd>
+            <dd>阪急 三国駅</dd>
             <dt>営業日時</dt>
-            <dd>最新の営業日時は公式Instagramで確認</dd>
+            <dd>
+              <dl class="hours-list" aria-label="営業時間">
+                <div>
+                  <dt>営業日</dt>
+                  <dd>日曜日〜土曜日</dd>
+                </div>
+                <div>
+                  <dt>営業時間</dt>
+                  <dd>11時30分〜19時00分</dd>
+                </div>
+              </dl>
+            </dd>
           </dl>
         </section>
 
@@ -278,6 +303,24 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__brand" href="#top" aria-label="まだらスパイスカレーの先頭へ">
+        <img src="assets/madara-shop-icon.jpg" alt="" width="32" height="38" decoding="async">
+        <span>まだらスパイスカレー</span>
+      </a>
+      <nav class="site-footer__links" aria-label="フッターナビゲーション">
+        <a href="#menu">メニュー</a>
+        <a href="#concept">こだわり</a>
+        <a href="#visit">店舗情報</a>
+        <a href="https://www.instagram.com/madara.spice.curry_osaka/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%A0%E3%82%89%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B7%80%E5%B7%9D%E5%8C%BA%E8%A5%BF%E4%B8%89%E5%9B%BD3-1-31" target="_blank" rel="noopener noreferrer">Google Map</a>
+      </nav>
+      <p class="site-footer__meta">大阪市淀川区西三国3-1-31 / 日曜日〜土曜日 11時30分〜19時00分</p>
+      <p class="site-footer__copy"><small>&copy; 2026 まだらスパイスカレー</small></p>
+    </div>
+  </footer>
 
   <script src="assets/main.js" defer></script>
 </body>
