@@ -671,6 +671,11 @@ dd {
   line-height: 1.9;
 }
 
+.gallery-item p a {
+  color: var(--accent-hover);
+  border-bottom: 1px solid currentColor;
+}
+
 .notice {
   margin-top: 24px;
   color: var(--text-mute);
@@ -693,10 +698,12 @@ dd {
 }
 
 .concept::before {
-  opacity: .3;
+  opacity: .36;
   background:
-    linear-gradient(90deg, rgba(6,5,4,.92), rgba(6,5,4,.68) 44%, rgba(6,5,4,.44)),
-    url("madara-layer-triptych.webp") 72% 50% / auto 115% no-repeat;
+    linear-gradient(90deg, rgba(6,5,4,.96), rgba(6,5,4,.74) 52%, rgba(6,5,4,.66)),
+    radial-gradient(ellipse at 78% 34%, rgba(240,184,47,.22), transparent 34vw),
+    radial-gradient(ellipse at 28% 70%, rgba(118,151,70,.16), transparent 30vw),
+    url("madara-fluid-texture.webp") 50% 50% / cover no-repeat;
   mix-blend-mode: normal;
 }
 
@@ -997,22 +1004,40 @@ dd {
 
   .gallery-item {
     grid-template-columns: 1fr;
+    grid-template-rows: clamp(280px, 78vw, 340px) minmax(220px, 1fr);
     gap: 0;
+    min-height: clamp(500px, 128vw, 590px);
+    scroll-snap-align: center;
   }
 
   .gallery-item__media {
-    aspect-ratio: 1 / .84;
+    aspect-ratio: auto;
+    height: 100%;
     min-height: 0;
   }
 
   .gallery-item__body {
+    align-content: start;
     min-height: 0;
     padding: 22px 20px 24px;
   }
 
   .gallery-list {
-    grid-auto-columns: 86%;
-    padding-bottom: 14px;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 100%;
+    margin-inline: 0;
+    padding: 0 0 14px;
+    overflow-x: auto;
+    scroll-padding-inline: 0;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+  }
+
+  .gallery-item__title-line {
+    white-space: normal;
   }
 
   .gallery-item h3 {
@@ -1058,10 +1083,9 @@ dd {
   }
 
   .gallery-list {
-    grid-auto-columns: 88%;
-    margin-inline: -14px;
-    padding-inline: 14px;
-    scroll-padding-inline: 14px;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
   }
 
 }
